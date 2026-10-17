@@ -28,6 +28,24 @@ Krita 3D Projection Painter brings a 3D model viewport into Krita and connects p
 
 For the current release and full feature details, see the [itch.io project page](https://tijerinart.itch.io/krita-3d-projection-painter) and [major-update devlog](https://tijerinart.itch.io/krita-3d-projection-painter/devlog/1712994/major-update-to-krita-3d-projection-painter).
 
+## In Detail
+
+The animated demonstrations below follow the same order as the GIFs on the official itch.io project page.
+
+![Animated demonstration 1](https://img.itch.zone/aW1nLzMwOTk0NTk0LmdpZg==/original/HSRvMo.gif)
+
+![Animated demonstration 2](https://img.itch.zone/aW1nLzMwOTk1MDczLmdpZg==/original/%2FTfak6.gif)
+
+![Animated demonstration 3](https://img.itch.zone/aW1nLzMwOTk1NDUwLmdpZg==/original/9NY1H4.gif)
+
+![Animated demonstration 4](https://img.itch.zone/aW1nLzMwOTk1NjkyLmdpZg==/original/CKS1tC.gif)
+
+![Animated demonstration 5](https://img.itch.zone/aW1nLzMwOTk0OTQwLmdpZg==/original/mPrMVQ.gif)
+
+![Animated demonstration 6](https://img.itch.zone/aW1nLzMwOTk0ODM3LmdpZg==/original/a7r5xB.gif)
+
+![Animated demonstration 7](https://img.itch.zone/aW1nLzMwOTk1MTI2LmdpZg==/original/aaDTNi.gif)
+
 ## Demo
 
 [![Watch the latest video](https://img.youtube.com/vi/AlXvTVcftxo/maxresdefault.jpg)](https://youtu.be/AlXvTVcftxo)
