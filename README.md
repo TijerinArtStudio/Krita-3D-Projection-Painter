@@ -1,32 +1,68 @@
 # Krita 3D Projection Painter
 
-A 3D projection and texture-painting plugin for **Krita**. Load a 3D model in Krita, project artwork onto it, and work with the model's UV texture directly on Krita's canvas.
+A professional 3D texturing and projection-painting plugin integrated directly into **Krita**. Work with 3D models, create artistic brushstrokes, set up studio lighting, and paint directly onto model surfaces using Krita's native painting tools.
 
-[![Krita 3D Projection Painter — latest demo](https://img.youtube.com/vi/AlXvTVcftxo/maxresdefault.jpg)](https://youtu.be/AlXvTVcftxo)
+[![Krita 3D Projection Painter — latest video](https://img.youtube.com/vi/fFhEsgU0YtA/maxresdefault.jpg)](https://www.youtube.com/watch?v=fFhEsgU0YtA)
 
 **[Get Krita 3D Projection Painter on itch.io](https://tijerinart.itch.io/krita-3d-projection-painter)** · [Latest major-update devlog](https://tijerinart.itch.io/krita-3d-projection-painter/devlog/1712994/major-update-to-krita-3d-projection-painter)
 
 ## Overview
 
-Krita 3D Projection Painter brings a 3D model viewport into Krita and connects projection painting with Krita's native painting workflow. The model is displayed in the plugin's 3D view, while the UV texture is displayed and edited **directly on Krita's canvas**. The workflow no longer uses a shared 2D/3D viewer.
+Krita 3D Projection Painter brings a hardware-accelerated OpenGL 3D viewport and a complete 3D texturing workflow into Krita. Its three dedicated workspaces — **Brushstrokes Mode, Light Studio Mode, and Krita Paint Mode** — provide specialized environments for creating surface details, lighting models, and painting textures without switching to external applications.
 
-## Features
+## Three Dedicated Workspaces
 
-- **Integrated 3D viewport:** Inspect and paint on a model inside Krita.
-- **Projection painting:** Project Krita artwork onto the 3D model and bake it into UV texture space.
-- **UV painting on Krita's canvas:** Work on the UV texture in Krita's own canvas rather than a separate shared 2D/3D view.
-- **Texture toolbar:** Access texture-related operations from the updated workflow.
-- **Lighting bake improvements:** Updated lighting-bake workflow, including ambient-occlusion improvements.
-- **Smoother normals:** Improved normal smoothing for model shading.
-- **Basic lighting preview:** Preview basic lighting on the 3D model.
-- **Model import:** Supports OBJ and FBX models.
-- **Texture editing:** Extract a model's base texture, edit it in Krita, and import it back.
-- **UV seam handling:** Seam-bleeding support helps reduce visible gaps along UV island borders.
-- **Projection controls:** Use planar projection and cylindrical projection workflows.
-- **Symmetry:** Mirror supported painting and projection operations across the X axis.
-- **Texture export:** Export texture maps in common image formats supported by the plugin.
+### Brushstrokes Mode
 
-For the current release and full feature details, see the [itch.io project page](https://tijerinart.itch.io/krita-3d-projection-painter) and [major-update devlog](https://tijerinart.itch.io/krita-3d-projection-painter/devlog/1712994/major-update-to-krita-3d-projection-painter).
+Create and manipulate artistic strokes directly on 3D model surfaces. This dedicated 3D stroke-generation and grooming system is particularly useful for fur, feathers, scales, hair, and other organic details.
+
+- Comb and redirect stroke flow directly across the model's surface.
+- Add, remove, and resize strokes, including across large polygon faces.
+- Adjust density, elongation, alignment, variation, opacity, and other stroke properties.
+- Use built-in brush tips or import custom transparent PNG brushes.
+- Save and load portable brush configurations using `.k3dbs` preset files.
+- Bake the finished brushstrokes into a new layer in Krita.
+
+A demonstration scene is available when entering Brushstrokes Mode without a model loaded.
+
+### Light Studio Mode
+
+Set up and preview lighting on your 3D models before creating the final textures.
+
+- Use and rotate 360° HDRI environments.
+- Create custom studio lighting setups and adjust sky, horizon, ground, sunlight, and spotlights.
+- Edit material properties such as Roughness, Metalness, Specular, and Normal Maps.
+- Organize and assign material properties to UV islands.
+- Calculate Ambient Occlusion and preview the result.
+- Bake lighting and Ambient Occlusion into separate, editable Krita layers.
+
+### Krita Paint Mode
+
+Paint directly onto 3D models using Krita's native brushes, graphics-tablet support, and pen-pressure sensitivity. The 3D viewport appears over the Krita canvas, allowing natural painting while viewing the result on the model.
+
+- **Deferred batch projection:** Brushstrokes are accumulated and projected together after a configurable pause, allowing uninterrupted painting.
+- **Non-destructive workflow:** Painting takes place in an isolated document named `3D_Krita_Paint`, keeping the original document untouched.
+- **Automatic compilation:** Pending strokes are processed before operations such as camera movement, undo/redo, exporting, or leaving the mode.
+- **Precise planar projection:** Prevents strokes from passing through the mesh and affecting opposite or rear-facing surfaces.
+- **UV seam correction:** Improved seam handling reduces unwanted white gaps and artifacts along UV borders.
+- **Floating navigation bar:** Access camera controls directly over the canvas, with the option to show or hide the bar.
+
+## Advanced Projection & Texture Tools
+
+- **Isolate UV:** Select and temporarily isolate specific parts of a model using their UV islands.
+- **Custom 3D brush gallery:** Choose custom brush tips or capture shapes drawn on Krita's active layer. Adjust Size, Opacity, Spacing, and Random Rotation.
+- **Dynamic texture resolution:** View and change the active material's texture resolution directly from the viewport.
+- **Unpainted-area detection:** An internal B&W alpha-coverage system tracks projected pixels and helps protect areas that have already been painted.
+- **Cylindrical unroll and projection:** Apply seamless wrap-around projection for details such as facial features, skin tones, and tattoos.
+- **Direct UV texture editing:** Work directly on textures while viewing their UV layout on Krita's canvas.
+- **Real-time symmetry:** Project symmetrically across the model, with an adjustable center guide.
+
+## Project Protection & Management
+
+- **Auto-Save and recovery:** Background safety snapshots preserve the 3D model, painting layers, coverage masks, and workspace settings.
+- **K3DP projects:** Save and recover complete projects using the `.k3dp` project format.
+- **Object and material organization:** Manage FBX/OBJ objects and their textures individually or together.
+- **Custom preferences:** Configure keyboard shortcuts, viewport navigation, and other workflow settings.
 
 ## In Detail
 
@@ -46,10 +82,6 @@ The animated demonstrations below follow the same order as the GIFs on the offic
 
 ![Animated demonstration 7](https://img.itch.zone/aW1nLzMwOTk1MTI2LmdpZg==/original/aaDTNi.gif)
 
-## Demo
-
-[![Watch the latest video](https://img.youtube.com/vi/AlXvTVcftxo/maxresdefault.jpg)](https://youtu.be/AlXvTVcftxo)
-
 ## Installation
 
 1. Download the latest plugin package from the [itch.io project page](https://tijerinart.itch.io/krita-3d-projection-painter).
@@ -60,27 +92,27 @@ The animated demonstrations below follow the same order as the GIFs on the offic
 
 Menu labels can vary slightly between Krita versions. See the official [Krita Python plugin installation guide](https://docs.krita.org/en/user_manual/python_scripting/install_custom_python_plugin.html) for general installation help.
 
-## Basic workflow
+## Basic Workflow
 
 1. Open the plugin from Krita's **Settings → Dockers** menu.
 2. Load an OBJ or FBX model.
-3. Use the 3D viewport to inspect the model and set up the projection.
-4. Project artwork onto the model and bake the result into its UV texture.
-5. Edit the UV texture directly on Krita's canvas as needed.
-6. Export the resulting texture when finished.
+3. Choose the workspace that matches your task: Brushstrokes, Light Studio, or Krita Paint.
+4. Create surface details, configure lighting, or paint directly onto the model.
+5. Bake or edit the resulting textures and layers in Krita.
+6. Export the finished texture maps.
 
-The exact controls available depend on the plugin version. Consult the current release page and demo for the latest interface.
+The exact controls available depend on the plugin version. Consult the current release page and video demonstrations for the latest interface.
 
 ## Requirements
 
-- Krita with Python-plugin support
-- A system with compatible OpenGL graphics support
-- A supported 3D model and its associated textures, where applicable
+- Krita with Python-plugin support.
+- A system with compatible OpenGL graphics support.
+- OBJ or FBX models with properly unwrapped UV coordinates for projection and texture baking.
 
 ## Links
 
 - **[Download / project page](https://tijerinart.itch.io/krita-3d-projection-painter)**
-- [Latest demo video](https://youtu.be/AlXvTVcftxo)
+- [Latest video demonstration](https://www.youtube.com/watch?v=fFhEsgU0YtA)
 - [Major update devlog](https://tijerinart.itch.io/krita-3d-projection-painter/devlog/1712994/major-update-to-krita-3d-projection-painter)
 - [Krita official website](https://krita.org/)
 - [Krita Python scripting documentation](https://docs.krita.org/en/user_manual/python_scripting.html)
@@ -92,4 +124,10 @@ The exact controls available depend on the plugin version. Consult the current r
 
 Created by **José Tijerín**.
 
-Krita 3D Projection Painter is a Python plugin for Krita. Refer to the repository's license file for the applicable license terms.
+Krita 3D Projection Painter is an independent Python plugin for Krita and is not officially endorsed by the Krita Foundation. Refer to the repository's license file for the applicable license terms.
+
+## Previous Video Demonstration
+
+The previous video is kept here for reference.
+
+[![Previous Krita 3D Projection Painter demo](https://img.youtube.com/vi/AlXvTVcftxo/maxresdefault.jpg)](https://youtu.be/AlXvTVcftxo)
