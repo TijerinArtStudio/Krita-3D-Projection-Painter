@@ -6,6 +6,52 @@ A professional 3D texturing and projection-painting plugin integrated directly i
 
 **[Get Krita 3D Projection Painter on itch.io](https://tijerinart.itch.io/krita-3d-projection-painter)** · [Latest major-update devlog](https://tijerinart.itch.io/krita-3d-projection-painter/devlog/1712994/major-update-to-krita-3d-projection-painter)
 
+## Latest Major Update — Krita 5 & 6 + Four New 3D Connectors
+
+**Krita 3D Projection Painter is now fully compatible with Krita 5 and Krita 6 desktop versions.** This update also introduces four brand-new direct connections with **Blender, Roblox Studio, Unreal Engine 5, and Character Creator**.
+
+Send models and textures from these applications to Krita, paint them using Krita's tools, and return your changes to the original application through a unified Return workflow.
+
+### Four New Direct 3D Application Connectors
+
+Four independent connector packages are included:
+
+- **Blender:** Send 3D models and textures to Krita for painting and projection, then return the edited textures to Blender.
+- **Roblox Studio:** Send selected models, surfaces, or decals to Krita and update the edited textures directly in the Roblox scene.
+- **Unreal Engine 5:** Send meshes and textures from the Content Browser or toolbar to Krita. Modified textures are reimported while preserving their original color and material settings.
+- **Character Creator:** Send lightweight character exports with their essential material maps — color, normal, roughness, metalness, and transparency when needed — then apply the updated textures directly to the character without reimporting the model.
+
+**Smart Texture Return:** The unified Return button detects which texture maps have been modified and sends back only those files through a shared temporary folder. The 3D model and untouched textures are not unnecessarily exported or overwritten.
+
+### Bones — Interactive Character Posing
+
+Models with compatible skeletons can now be posed directly in the 3D viewport. Activate Bones, select individual joints, and rotate them in real time. Move arms and legs to expose difficult-to-paint areas such as armpits, body sides, and inner legs. The character keeps its new pose when you leave Bones mode and continue painting.
+
+Skeleton compatibility has also been improved for Roblox and Character Creator characters, including auxiliary-layer handling and joint alignment.
+
+### FBX Import Assistant
+
+FBX importing now includes a guided assistant with options to identify the model source (Character Creator, Roblox, Mixamo, or Standard), correct its orientation along the X, Y, or Z axes, and locate its associated .fbm texture folder. A floating progress indicator provides feedback while large models load.
+
+### Improved Real-Time PBR Lighting
+
+The 3D viewport now correctly combines Diffuse/Color, Normal, Roughness, Metalness, Ambient Occlusion, and Opacity/Transparency maps. Frontal lighting has been improved, soft cast shadows have been added, and reflections have been balanced for more natural-looking skin, hair, clothing, and eyes.
+
+The viewport also stops automatic rendering when the camera is idle, reducing resource consumption.
+
+### Materials, Channels, and Stability
+
+- Switch texture channels without unnecessarily reloading or altering the illuminated preview.
+- Keep opacity masks independent for each material, preventing transparency data for hair, eyelashes, corneas, and fabrics from overwriting one another.
+- Fixed crashes and freezes when loading or replacing textures during a session.
+- Updated the Blender connector button with a minimalist white logo.
+
+## Compatibility
+
+- **Krita:** Versions 5 and 6 (desktop).
+- **Operating systems:** Windows, Linux, and macOS.
+- **Android:** Not supported. Krita for Android does not provide the integrated Python interpreter required to run Python plugins.
+
 ## Overview
 
 Krita 3D Projection Painter brings a hardware-accelerated OpenGL 3D viewport and a complete 3D texturing workflow into Krita. Its three dedicated workspaces — **Brushstrokes Mode, Light Studio Mode, and Krita Paint Mode** — provide specialized environments for creating surface details, lighting models, and painting textures without switching to external applications.
@@ -105,9 +151,12 @@ The exact controls available depend on the plugin version. Consult the current r
 
 ## Requirements
 
-- Krita with Python-plugin support.
+- Krita 5 or Krita 6 desktop version with Python-plugin support.
+- Windows, Linux, or macOS.
 - A system with compatible OpenGL graphics support.
 - OBJ or FBX models with properly unwrapped UV coordinates for projection and texture baking.
+
+**Krita for Android is not supported.** The Android version does not provide the integrated Python interpreter required by this plugin.
 
 ## Links
 
